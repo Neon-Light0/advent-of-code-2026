@@ -69,7 +69,7 @@ func part1(lines []string) int {
 
 func part2(lines []string) int {
 	count := 0
-	tries := max(len(lines), len(lines[0]))
+	tries := min(len(lines), len(lines[0]))
 
 	for i, line := range lines {
 		for j, char := range line {
