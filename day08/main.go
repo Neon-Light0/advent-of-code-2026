@@ -58,7 +58,7 @@ func min(a, b int) int {
 	return b
 }
 
-func part1(seed string, start, length int) string {
+func solve(seed string, start, length int) string {
 	s := seed
 
 	for i := 0; len(s) < (start + length); i++ {
@@ -72,11 +72,36 @@ func part1(seed string, start, length int) string {
 		s += string(parts)
 	}
 
+	return s
+}
+
+func part1(seed string, start, length int) string {
+	s := solve(seed, start, length)
 	return s[start-1 : start-1+length]
 }
 
+func reverse(s string) string {
+	b := []byte(s)
+
+	for i, j := 0, len(b)-1; i < j; i, j = i+1, j-1 {
+		b[i], b[j] = b[j], b[i]
+	}
+
+	return string(b)
+}
+
 func part2(seed string, start, length int) string {
-	return part1(seed, start+100000000000000, length)
+	s := seed
+	n := len(s)
+	start += 100000000000000
+	i := 0
+
+	for ; n < start; i++ {
+		n += i + 1
+	}
+
+	ls := reverse(part1(seed, i, i))
+	return ls[start-(n-i)-1 : start-(n-i)-1+length]
 }
 
 func main() {
