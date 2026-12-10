@@ -50,20 +50,12 @@ func parseInput() (string, int, int) {
 	return seed, start, length
 }
 
-func min(a, b int) int {
-	if a < b {
-		return a
-	}
-
-	return b
-}
-
 func solve(seed string, start, length int) string {
 	s := seed
 
 	for i := 0; len(s) < (start + length); i++ {
 		subLength := i + 1
-		parts := []rune(s[i : i+subLength])
+		parts := []byte(s[i : i+subLength])
 
 		for j := 0; j < len(parts)/2; j++ {
 			parts[j], parts[len(parts)-1-j] = parts[len(parts)-1-j], parts[j]
